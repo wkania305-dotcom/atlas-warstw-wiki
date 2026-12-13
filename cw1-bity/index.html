@@ -205,7 +205,8 @@
         var opisHex = jakoTekst(hex);
         var tekstBity = opisBity.tekst;
         var tekstHex = opisHex.ok ? opisHex.tekst.toUpperCase() : opisHex.tekst;
-        miejsce.textContent = "Bity: " + tekstBity + ". Hex: " + tekstHex + ".";
+        var parzystosc = odczyt.liczba % 2 === 0 ? "Liczba jest parzysta." : "Liczba jest nieparzysta.";
+miejsce.textContent = "Bity: " + tekstBity + ". Hex: " + tekstHex + ". " + parzystosc;
       } catch (blad) {
         miejsce.textContent = "Funkcja przerwała działanie: " + blad.message;
       }
