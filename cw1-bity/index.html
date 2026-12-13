@@ -33,6 +33,16 @@
 
       <h2>Wynik sprawdzenia</h2>
       <div id="wyniki"><p class="meta">Uruchom „Sprawdź przykłady”, gdy wkleisz funkcje.</p></div>
+      <h2>Konwersja Hex → kolor RGB</h2>
+      <form id="formularz-rgb" class="panel">
+        <label for="kolor-hex">Kolor w hex (6 znaków, np. #FF8000 lub FF8000)</label>
+        <input id="kolor-hex" name="kolor-hex" type="text" placeholder="np. #FF8000" autocomplete="off" required>
+        <div class="actions">
+          <button type="submit">Przelicz na RGB</button>
+        </div>
+        <p id="wynik-rgb" aria-live="polite"></p>
+        <div id="podglad-rgb" style="width: 100%; height: 40px; border-radius: 6px; border: 1px solid #ccc; display: none; margin-top: 8px;"></div>
+      </form>
     </main>
 
     <footer class="site-footer">
@@ -224,6 +234,31 @@ miejsce.textContent = "Bity: " + tekstBity + ". Hex: " + tekstHex + ". " + parzy
     });
 
     rysujKlucz();
+    function hexNaRgb(surowy) {
+      var tekst = String(surowy).trim().replace(/^#/, "").toUpperCase();
+      if (!/^[0-9A-F]{6}$/.test(tekst)) {
+        return { ok: false, komunikat: "Wpisz 6 znaków hex (0-9, A-F), np. #FF8000." };
+      }
+      var r = parseInt(tekst.slice(0, 2), 16);
+      var g = parseInt(tekst.slice(2, 4), 16);
+      var b = parseInt(tekst.slice(4, 6), 16);
+      return { ok: true, hex: "#" + tekst, r: r, g: g, b: b };
+    }
+
+    document.getElementById("formularz-rgb").addEventListener("submit", function (zdarzenie) {
+      zdarzenie.preventDefault();
+      var miejsce = document.getElementById("wynik-rgb");
+      var podglad = document.getElementById("podglad-rgb");
+      var wynik = hexNaRgb(document.getElementById("kolor-hex").value);
+      if (!wynik.ok) {
+        miejsce.textContent = wynik.komunikat;
+        podglad.style.display = "none";
+        return;
+      }
+      miejsce.textContent = wynik.hex + " → rgb(" + wynik.r + ", " + wynik.g + ", " + wynik.b + ")";
+      podglad.style.backgroundColor = wynik.hex;
+      podglad.style.display = "block";
+    });
   </script>
 </body>
 </html>
