@@ -13,7 +13,7 @@ Programowanie nie jest wymagane. Pracujesz w przeglądarce, w serwisie GitHub. T
 ## Mój atlas
 
 - Pseudonim: Wiki
-- Adres strony GitHub Pages:
+- Adres strony GitHub Pages: https://wkania305-dotcom.github.io/atlas-warstw-wiki/
 - Repozytorium: https://github.com/wkania305-dotcom/atlas-warstw-wiki/edit/main/README.md
 
 Pseudonim zamiast imienia i nazwiska jest dozwolony. Nazwa konta GitHub i tak będzie widoczna przy commitach — w treści plików nie dopisuj numeru albumu, e-maila ani adresu.
