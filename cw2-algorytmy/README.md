@@ -30,10 +30,10 @@ Rysunek jest szkieletem wyszukiwania **liniowego**. GitHub pokazuje go jako diag
 flowchart TD
     A[Start] --> B["Ustaw i = 0 oraz kroki = 0"]
     B --> C{Czy koniec listy}
-    C -->|tak| D["Zwróć: nie znaleziono — co zwrócić, gdy liczby nie ma"]
+    C -->|tak| D["Zwróć: nie znaleziono"]
     C -->|nie| E{"Czy element i równy szukanemu"}
     E -->|tak| F["Zwróć pozycję i"]
-    E -->|nie| G["i = i + 1, kroki = kroki + 1 — co zrobić z i oraz z krokami"]
+    E -->|nie| G["i = i + 1, kroki = kroki + 1"]
     G --> C
 ```
 
